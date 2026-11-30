@@ -59,10 +59,8 @@
     </p>
 
     <section id="tab-home">
-      <img src="images/acadia.webp" alt="Me at Acadia" width="33%" style="display: block; margin: 0 auto;">
-      <p style="text-align: center;">
-        At Acadia National Park, ME
-      </p>
+      <img id="home-img" alt="" style="display: block; margin: 0 auto;">
+      <p id="home-caption" style="text-align: center;"></p>
 
       <h2>About</h2>
       <p>
@@ -171,7 +169,7 @@
         <br>
         Winner in my HS hackathon. Culmination of all the full-stack web app knowledge I learned throughout HS.
         <br>
-        <img src="images/marcopolo.webp" alt="MarcoPolo" width="450" style="max-width: 100%; height: auto;">
+        <img src="images/marcopolo.webp" alt="MarcoPolo" width="300" style="max-width: 100%; height: auto;">
 </p>
 
       <p>
@@ -246,6 +244,17 @@
       showTab(location.hash.slice(1));
     });
     showTab(location.hash.slice(1));
+
+    const homePhotos = [
+      { img: "images/acadia.webp", width: "33%", caption: "At Acadia National Park, ME" },
+      { img: "images/gsm.webp", width: "38%", caption: "At Great Smoky Mountains National Park, TN" }
+    ];
+    const photo = homePhotos[Math.floor(Math.random() * homePhotos.length)];
+    const homeImg = document.getElementById("home-img");
+    homeImg.src = photo.img;
+    homeImg.style.width = photo.width;
+    homeImg.alt = photo.caption;
+    document.getElementById("home-caption").textContent = photo.caption;
   </script>
 </body>
 </html>
