@@ -59,15 +59,18 @@
     </p>
 
     <section id="tab-home">
-      <img id="home-img" alt="" style="display: block; margin: 0 auto;">
+      <img loading="lazy" id="home-img" alt="" style="display: block; margin: 0 auto;">
       <p id="home-caption" style="text-align: center;"></p>
 
       <h2>About</h2>
       <p>
-        Hello, I'm Anderson! I study Math & CS @ NYU. Besides building fun projects, I enjoy trying out NYC's restaurants, watching movies or NBA, and playing Geoguessr.
+        Hello, I'm Anderson! I study Math & CS @ NYU. Besides building fun projects, I'm into geography (especially GeoGuessr) and public transit, watching NBA and movies, trying out NYC's restaurants, and recently learning to cook new recipes.
       </p>
       <p>
         I could have made this website all flashy and interactive, but I wanted to keep this one straight to the point (and easy to load!).
+      </p>
+      <p>
+        Want anything, from my resume to my Beli username? <a href="mailto:andersonliu@nyu.edu">Email me</a>.
       </p>
     </section>
 
@@ -119,7 +122,7 @@
         <br>
         For NYU EEG F'26 hackathon. 3D traffic simulator in the browser: pick a real road, flip a truck or close a lane, and watch one small problem grow into a long backup.
         <br>
-        <img src="images/interstate.webp" alt="Interstate" width="450" style="max-width: 100%; height: auto;">
+        <img loading="lazy" src="images/interstate.webp" alt="Interstate" width="450" style="max-width: 100%; height: auto;">
       </p>
 
       <p>
@@ -133,7 +136,7 @@
         <br>
         For HackPrinceton F'26. All-in-one collaborative accessible research workspace.
         <br>
-        <img src="images/stellaris.webp" alt="Stellaris" width="450" style="max-width: 100%; height: auto;">
+        <img loading="lazy" src="images/stellaris.webp" alt="Stellaris" width="450" style="max-width: 100%; height: auto;">
       </p>
 
       <p>
@@ -143,7 +146,7 @@
         <br>
         Part of a program with Databricks and one of my school clubs. Learned a lot about data and forward deployed engineering through this, as we built an app catered toward a major U.S. airline.
         <br>
-        <img src="images/airline.webp" alt="Airline Sales Intelligence App" width="450" style="max-width: 100%; height: auto;">
+        <img loading="lazy" src="images/airline.webp" alt="Airline Sales Intelligence App" width="450" style="max-width: 100%; height: auto;">
       </p>
 
       <p>
@@ -155,7 +158,7 @@
         <br>
         Open-source Kalshi backtesting and paper-trading framework with honest statistics (Wilson intervals, SPRT verdicts, Time Series models).
         <br>
-        <img src="images/notenoughmarkets.webp" alt="NotEnoughMarkets" width="450" style="max-width: 100%; height: auto;">
+        <img loading="lazy" src="images/notenoughmarkets.webp" alt="NotEnoughMarkets" width="450" style="max-width: 100%; height: auto;">
 </p>
 
       <p>
@@ -167,7 +170,7 @@
         <br>
         For NYU EEG S'26 hackathon. YOLO-based CV + geographic location-based price scraping. Take a photo of your AYCE plate, showing you the value of the food with respect to local ingredient price. Sashimi arbitrage.
         <br>
-        <img src="images/beatthebuffet.webp" alt="Beat the Buffet" width="450" style="max-width: 100%; height: auto;">
+        <img loading="lazy" src="images/beatthebuffet.webp" alt="Beat the Buffet" width="450" style="max-width: 100%; height: auto;">
 </p>
 
       <p>
@@ -177,7 +180,7 @@
         <br>
         For my freshman year design project class. Hardware–software integrated assistive input educational system for ALS patients, first hardware project with Raspberry Pi!
         <br>
-        <img src="images/tapable.webp" alt="tapAble" width="450" style="max-width: 100%; height: auto;">
+        <img loading="lazy" src="images/tapable.webp" alt="tapAble" width="450" style="max-width: 100%; height: auto;">
       </p>
 
       <p>
@@ -189,7 +192,7 @@
         <br>
         Winner in my HS hackathon. Culmination of all the full-stack web app knowledge I learned throughout HS.
         <br>
-        <img src="images/marcopolo.webp" alt="MarcoPolo" width="300" style="max-width: 100%; height: auto;">
+        <img loading="lazy" src="images/marcopolo.webp" alt="MarcoPolo" width="300" style="max-width: 100%; height: auto;">
 </p>
 
       <p>
@@ -210,7 +213,7 @@
         <b>Geography Fun Fact</b>
         <br>
         <span id="geo-fact"></span>
-        <img id="geo-img" alt="" width="200" hidden style="display: block; margin-top: 8px;">
+        <img loading="lazy" id="geo-img" alt="" width="200" hidden style="display: block; margin-top: 8px;">
       </p>
     </section>
 
@@ -260,13 +263,14 @@
     showTab(location.hash.slice(1));
 
     const homePhotos = [
-      { img: "images/acadia.webp", width: "33%", caption: "At Acadia National Park, ME" },
-      { img: "images/gsm.webp", width: "38%", caption: "At Great Smoky Mountains National Park, TN" }
+      { img: "images/acadia.webp", width: "33%", minWidth: "180px", caption: "At Acadia National Park, ME" },
+      { img: "images/gsm.webp", width: "38%", minWidth: "208px", caption: "At Great Smoky Mountains National Park, TN" }
     ];
     const photo = homePhotos[Math.floor(Math.random() * homePhotos.length)];
     const homeImg = document.getElementById("home-img");
     homeImg.src = photo.img;
     homeImg.style.width = photo.width;
+    homeImg.style.minWidth = photo.minWidth;
     homeImg.alt = photo.caption;
     document.getElementById("home-caption").textContent = photo.caption;
   </script>
